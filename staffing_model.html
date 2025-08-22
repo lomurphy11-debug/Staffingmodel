@@ -1,0 +1,321 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Advanced Dynamic Staffing Model&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: 'Inter', sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #f3f4f6;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #1f2937;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.table-striped tbody tr:nth-child(odd) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #f9fafb;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="p-6"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="max-w-6xl mx-auto bg-white p-8 rounded-2xl shadow-lg border border-gray-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h1 class="text-3xl font-bold mb-2 text-center text-blue-800"&gt;Advanced Dynamic Staffing Model&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="text-center text-gray-600 mb-8"&gt;Model the financial impact of adding new sales representatives based on a ramp-up period and a target quota attainment.&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- User Input &amp; Assumptions Section --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- User Inputs --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="p-6 bg-gray-50 rounded-lg border border-gray-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h2 class="text-xl font-semibold mb-4 text-blue-700"&gt;Set Your Hiring Plan&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;label for="numNewReps" class="block text-sm font-medium text-gray-700"&gt;New Representatives to Hire&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input type="number" id="numNewReps" value="0" class="mt-1 w-full p-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 text-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;label for="startMonth" class="block text-sm font-medium text-gray-700"&gt;Hiring Start Month&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;select id="startMonth" class="mt-1 w-full p-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="1"&gt;Month 1&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="2"&gt;Month 2&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="3"&gt;Month 3&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="4"&gt;Month 4&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="5"&gt;Month 5&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="6"&gt;Month 6&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="7"&gt;Month 7&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="8"&gt;Month 8&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="9"&gt;Month 9&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="10"&gt;Month 10&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="11"&gt;Month 11&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="12"&gt;Month 12&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;label for="expectedQuotaAttainment" class="block text-sm font-medium text-gray-700"&gt;Expected Quota Attainment (%)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input type="number" id="expectedQuotaAttainment" value="70" class="mt-1 w-full p-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 text-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button id="calculateBtn" class="w-full mt-4 px-6 py-3 bg-blue-600 text-white font-bold rounded-lg shadow hover:bg-blue-700 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"&gt;Run Model&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Core Assumptions --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="p-6 bg-blue-50 rounded-lg border border-blue-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h2 class="text-xl font-semibold mb-4 text-blue-800"&gt;Core Assumptions&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;ul class="list-disc list-inside text-gray-700 space-y-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;li&gt;**Existing Headcount:** 26 Reps&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;li&gt;**Rep Ramp:** 90-day ramp (0% productivity in Month 1, 50% in Month 2, 100% in Month 3+)&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;li&gt;**Activities per Day:** 125 per rep (fully ramped)&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;li&gt;**Deals per Day:** 1 per rep (fully ramped)&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;li&gt;**Close Rate:** 45%&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;li&gt;**Base Salary:** $50,000 per year per rep&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;li&gt;**Monthly Quota:** $1,250,000 GTV per rep&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;li&gt;**Commission Rates:** Tier 1 (5% on margin from 50-100% quota), Tier 2 (10% on margin &gt;100% quota)&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Summary &amp; Results Section --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="resultsSection" class="hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h2 class="text-2xl font-bold mb-4 text-blue-700"&gt;Model Results: 12-Month Projection&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="overflow-x-auto rounded-lg shadow-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;table class="min-w-full table-auto border-collapse table-striped"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;thead class="bg-blue-600 text-white"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;th class="p-4 text-left font-semibold sticky left-0 bg-blue-600"&gt;Metric&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;th class="p-4 text-right font-semibold"&gt;Mo 1&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;th class="p-4 text-right font-semibold"&gt;Mo 2&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;th class="p-4 text-right font-semibold"&gt;Mo 3&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;th class="p-4 text-right font-semibold"&gt;Mo 4&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;th class="p-4 text-right font-semibold"&gt;Mo 5&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;th class="p-4 text-right font-semibold"&gt;Mo 6&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;th class="p-4 text-right font-semibold"&gt;Mo 7&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;th class="p-4 text-right font-semibold"&gt;Mo 8&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;th class="p-4 text-right font-semibold"&gt;Mo 9&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;th class="p-4 text-right font-semibold"&gt;Mo 10&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;th class="p-4 text-right font-semibold"&gt;Mo 11&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;th class="p-4 text-right font-semibold"&gt;Mo 12&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;th class="p-4 text-right font-semibold bg-blue-800 rounded-tr-lg"&gt;Annual Total&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/thead&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;tbody&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;tr id="totalHeadcountRow" class="border-b"&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;tr id="teamActivitiesRow" class="border-b"&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;tr id="dealsClosedRow" class="border-b"&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;tr id="teamGTVRow" class="border-b"&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;tr id="teamContractMarginRow" class="border-b"&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;tr id="teamShippingMarginRow" class="border-b"&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;tr id="teamWarrantyMarginRow" class="border-b"&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;tr id="teamMarginRow" class="border-b"&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;tr id="totalSalaryCostRow" class="border-b"&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;tr id="totalCommissionPaidRow" class="border-b"&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;tr id="netRevenueRow" class="border-b"&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/tbody&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>(function() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Core Financial Assumptions</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const QUOTA = 1250000;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const AVG_CONTRACT_RATE = 0.1;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const AVG_DEAL_SIZE = 45000;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const SHIPPING_ATTACH_RATE = 0.55;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const SHIPPING_MARGIN = 630;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const WARRANTY_ATTACH_RATE = 0.4;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const WARRANTY_MARGIN = 700;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const SALARY = 50000;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const TIER1_RATE = 0.05;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const TIER2_RATE = 0.10;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const ELIGIBILITY_THRESHOLD = 0.50;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Activity-based Assumptions</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const EXISTING_REPS = 26;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const ACTIVITIES_PER_DAY = 125;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const DEALS_PER_ACTIVITY = 1 / 100; // 1 deal opened per 100 activities</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const CLOSE_RATE = 0.45;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const RAMP_UP_FACTOR = [0, 0.5, 1]; // 0% in Month 1, 50% in Month 2, 100% in Month 3</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const WORKING_DAYS_PER_MONTH = 21;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// DOM Elements</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const numNewRepsInput = document.getElementById('numNewReps');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const startMonthSelect = document.getElementById('startMonth');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const expectedQuotaAttainmentInput = document.getElementById('expectedQuotaAttainment');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const calculateBtn = document.getElementById('calculateBtn');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const resultsSection = document.getElementById('resultsSection');</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const totalHeadcountRow = document.getElementById('totalHeadcountRow');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const teamActivitiesRow = document.getElementById('teamActivitiesRow');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const dealsClosedRow = document.getElementById('dealsClosedRow');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const teamGTVRow = document.getElementById('teamGTVRow');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const teamContractMarginRow = document.getElementById('teamContractMarginRow');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const teamShippingMarginRow = document.getElementById('teamShippingMarginRow');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const teamWarrantyMarginRow = document.getElementById('teamWarrantyMarginRow');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const teamMarginRow = document.getElementById('teamMarginRow');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const totalSalaryCostRow = document.getElementById('totalSalaryCostRow');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const totalCommissionPaidRow = document.getElementById('totalCommissionPaidRow');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const netRevenueRow = document.getElementById('netRevenueRow');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Helper function to format currency</p>
+<p class="p1"><span class="Apple-converted-space">            </span>function formatCurrency(number) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return new Intl.NumberFormat('en-US', {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>style: 'currency',</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>currency: 'USD',</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>minimumFractionDigits: 0,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>maximumFractionDigits: 0</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}).format(number);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Helper function to calculate margin components based on GTV</p>
+<p class="p1"><span class="Apple-converted-space">            </span>function calculateMarginComponents(gtv) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const numTransactions = gtv / AVG_DEAL_SIZE;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const coreMargin = gtv * AVG_CONTRACT_RATE;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const shippingMargin = numTransactions * SHIPPING_ATTACH_RATE * SHIPPING_MARGIN;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const warrantyMargin = numTransactions * WARRANTY_ATTACH_RATE * WARRANTY_MARGIN;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>contract: coreMargin,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>shipping: shippingMargin,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>warranty: warrantyMargin,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>total: coreMargin + shippingMargin + warrantyMargin</p>
+<p class="p1"><span class="Apple-converted-space">                </span>};</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Helper function to calculate commission based on GTV</p>
+<p class="p1"><span class="Apple-converted-space">            </span>function calculateCommission(gtv) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (gtv &lt; QUOTA * ELIGIBILITY_THRESHOLD) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>return 0;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const gtvAtEligibility = QUOTA * ELIGIBILITY_THRESHOLD;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>let commission = 0;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (gtv &gt; gtvAtEligibility) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>let gtvForTier1 = Math.min(gtv, QUOTA) - gtvAtEligibility;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const marginComponentsForTier1 = calculateMarginComponents(gtvForTier1);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>commission += marginComponentsForTier1.total * TIER1_RATE;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (gtv &gt; QUOTA) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>let gtvForTier2 = gtv - QUOTA;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const marginComponentsForTier2 = calculateMarginComponents(gtvForTier2);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>commission += marginComponentsForTier2.total * TIER2_RATE;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>return commission;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Main calculation logic</p>
+<p class="p1"><span class="Apple-converted-space">            </span>function runModel() {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const numNewReps = parseInt(numNewRepsInput.value) || 0;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const startMonth = parseInt(startMonthSelect.value) || 1;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const expectedQuotaAttainment = parseInt(expectedQuotaAttainmentInput.value) / 100 || 0;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const monthlyResults = {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>headcount: [],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>activities: [],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>dealsClosed: [],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>gtv: [],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>contractMargin: [],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>shippingMargin: [],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>warrantyMargin: [],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>totalMargin: [],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>salaryCost: [],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>commissionPaid: [],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>netRevenue: []</p>
+<p class="p1"><span class="Apple-converted-space">                </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>for (let i = 1; i &lt;= 12; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>let totalReps = EXISTING_REPS;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>let effectiveReps = EXISTING_REPS;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// Calculate new rep headcount and effective productivity</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (i &gt;= startMonth) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>totalReps += numNewReps;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>const monthsRamped = i - startMonth;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>const rampFactorIndex = Math.min(monthsRamped, 2);</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>effectiveReps += numNewReps * RAMP_UP_FACTOR[rampFactorIndex];</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// Base GTV on the expected quota attainment for effective reps</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const teamGTV = effectiveReps * QUOTA * expectedQuotaAttainment;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const monthlyActivitiesPerRep = ACTIVITIES_PER_DAY * WORKING_DAYS_PER_MONTH;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const totalActivities = effectiveReps * monthlyActivitiesPerRep;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const totalDealsOpened = totalActivities * DEALS_PER_ACTIVITY;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const totalDealsClosed = totalDealsOpened * CLOSE_RATE;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const marginComponents = calculateMarginComponents(teamGTV);</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// Calculate individual rep GTV to apply commission logic</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const singleRepEffectiveGTV = teamGTV / effectiveReps;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const singleRepCommission = calculateCommission(singleRepEffectiveGTV);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const totalCommissionPaid = singleRepCommission * effectiveReps;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const totalSalaryCost = totalReps * (SALARY / 12);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const netRevenue = marginComponents.total - totalCommissionPaid - totalSalaryCost;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>monthlyResults.headcount.push(totalReps);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>monthlyResults.activities.push(totalActivities);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>monthlyResults.dealsClosed.push(totalDealsClosed);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>monthlyResults.gtv.push(teamGTV);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>monthlyResults.contractMargin.push(marginComponents.contract);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>monthlyResults.shippingMargin.push(marginComponents.shipping);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>monthlyResults.warrantyMargin.push(marginComponents.warranty);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>monthlyResults.totalMargin.push(marginComponents.total);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>monthlyResults.salaryCost.push(totalSalaryCost);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>monthlyResults.commissionPaid.push(totalCommissionPaid);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>monthlyResults.netRevenue.push(netRevenue);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>renderResults(monthlyResults);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>function renderResults(data) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const rows = [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: totalHeadcountRow, label: 'Total Headcount', values: data.headcount, format: (val) =&gt; val.toFixed(0) },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: teamActivitiesRow, label: 'Team Activities', values: data.activities, format: (val) =&gt; val.toFixed(0) },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: dealsClosedRow, label: 'Deals Closed', values: data.dealsClosed, format: (val) =&gt; val.toFixed(0) },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: teamGTVRow, label: 'Team GTV', values: data.gtv, format: formatCurrency },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: teamContractMarginRow, label: 'Contract Revenue', values: data.contractMargin, format: formatCurrency },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: teamShippingMarginRow, label: 'Shipping Margin', values: data.shippingMargin, format: formatCurrency },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: teamWarrantyMarginRow, label: 'Warranty Margin', values: data.warrantyMargin, format: formatCurrency },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: teamMarginRow, label: 'Total Margin', values: data.totalMargin, format: formatCurrency },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: totalSalaryCostRow, label: 'Total Salary Cost', values: data.salaryCost, format: formatCurrency },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: totalCommissionPaidRow, label: 'Total Commission Paid', values: data.commissionPaid, format: formatCurrency },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: netRevenueRow, label: 'Net Revenue', values: data.netRevenue, format: formatCurrency }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>];</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>rows.forEach(row =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>let annualTotal = row.values.reduce((sum, val) =&gt; sum + val, 0);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>row.id.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;td class="p-4 font-medium sticky left-0 bg-white"&gt;${row.label}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>${row.values.map(val =&gt; `&lt;td class="p-4 text-right"&gt;${row.format(val)}&lt;/td&gt;`).join('')}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;td class="p-4 text-right font-bold bg-blue-100"&gt;${row.format(annualTotal)}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>resultsSection.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>calculateBtn.addEventListener('click', runModel);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>window.onload = runModel; // Run on initial load with default values</p>
+<p class="p1"><span class="Apple-converted-space">        </span>})();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
